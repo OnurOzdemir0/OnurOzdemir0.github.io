@@ -36,7 +36,7 @@
       '<div class="title"><h2 class="display">Futbol<br>Sim</h2><p class="meta">Arcade football &middot; Unity, C#. Team project</p></div>' +
       '<p class="say" id="f-s1"><span class="ph">We built a multiplayer football game,</span> <span class="ph">with AI tactic simulation</span> <span class="ph">using behaviour <em>trees</em>.</span></p>' +
       '<div class="col" id="f-s3"><p class="say"><span class="ph">The clip shows the AI playing against itself.</span></p>' +
-        '<p class="links"><button type="button" class="btn-film" data-capture data-play="futbolsim">Play it here</button> <a class="btn-film alt" href="https://github.com/OnurOzdemir0/FootballSim" target="_blank" rel="noopener">Source on GitHub</a></p></div>' +
+        '<p class="links"><button type="button" class="btn-film" data-capture data-play="futbolsim">Play it here</button> <a class="btn-film alt" href="https://github.com/OnurOzdemir0/FutbolSim" target="_blank" rel="noopener">Source on GitHub</a></p></div>' +
     '</div>';
 
   /* ---- the penalty game, ported from the old site ---- */
