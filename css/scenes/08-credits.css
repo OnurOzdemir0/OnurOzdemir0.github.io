@@ -1,0 +1,41 @@
+/* 08 credits: black, end credits roll, then the contact block with the cube as its full stop. */
+#s-credits .set { background: var(--ink); color: var(--paper); }
+#s-credits .c-view { position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 13%, #000 87%, transparent 100%); }
+#s-credits .c-roll { position: absolute; left: 0; right: 0; top: 0; padding: 0 var(--gx); will-change: transform; }
+#s-credits .c-col { max-width: 1000px; margin: 0 auto; }
+#s-credits .c-dim { color: rgba(241,236,226,.55); }
+
+#s-credits .c-title { text-align: center; padding-bottom: 14vh; }
+#s-credits .c-title .display { font-size: clamp(48px, 8vw, 132px); margin-top: 18px; }
+
+#s-credits .c-sec { margin-top: 15vh; }
+#s-credits .c-h { text-align: center; color: var(--cube); margin: 0 0 34px; padding-left: .09em; /* cancels the trailing letter-spacing so the label sits on the true axis */ }
+#s-credits .c-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: baseline; margin: 0 0 20px; min-height: calc(clamp(22px, 2.5vw, 38px) * 1.1 + 24px); /* dated and undated rows share one pitch */ }
+#s-credits .c-role { text-align: right; color: rgba(241,236,226,.55); }
+#s-credits .c-name { font-weight: 560; font-size: clamp(22px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -.018em; }
+#s-credits .c-name small { display: block; margin-top: 6px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: rgba(241,236,226,.55); }
+#s-credits .c-fine { text-align: center; max-width: 60ch; margin: 22px auto 0; font-size: 11.5px; line-height: 1.5; color: rgba(241,236,226,.6); }
+
+/* contact */
+#s-credits .c-end { margin-top: 44vh; text-align: center; padding-bottom: 6vh; }
+#s-credits .c-end > .meta { color: rgba(241,236,226,.55); }
+#s-credits .c-mailwrap { padding: .12em .05em .1em; margin: 18px 0 8px; }
+#s-credits .c-mail { display: inline-block; color: var(--paper); text-decoration: none; font-size: clamp(34px, 6vw, 104px); line-height: .92; text-wrap: balance; }
+#s-credits .c-mail:hover .c-at { color: var(--cube); }
+#s-credits .c-mail .cube { --s: .19em; display: inline-block; vertical-align: baseline; margin-left: .05em; }
+#s-credits .c-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
+#s-credits .c-links a { color: var(--paper); }
+#s-credits .c-links a:hover { background: var(--paper); color: var(--ink); }
+#s-credits .c-mail:focus-visible { outline: 2px solid var(--cube-lo); outline-offset: 6px; border-radius: 6px; }
+#s-credits .c-again { margin-top: 38px; }
+#s-credits .c-again .btn-film { background: var(--cube); color: var(--ink); }
+#s-credits .c-foot { margin-top: 34px; color: rgba(241,236,226,.55); }
+
+@media (max-width: 760px) {
+  #s-credits .c-row { grid-template-columns: 1fr; gap: 6px; text-align: center; margin-bottom: 30px; min-height: 0; }
+  #s-credits .c-role { text-align: center; }
+  #s-credits .c-mail { font-size: 12vw; }
+  #s-credits .c-sec { margin-top: 12vh; }
+}

@@ -1,0 +1,85 @@
+/* 04 delivery: paper road and city. Pastel yellow family (the game's yellow), ink windows. */
+#s-delivery { --wall:#FBEFC8; --floor:#3C352D; --o:#F6D86B;
+  --win:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='38'><rect x='7' y='9' width='15' height='19' rx='2' fill='%2316130F' fill-opacity='.15'/></svg>"); }
+#s-delivery .wall { background:linear-gradient(#FFF5D2, #F6E5AA); }
+#s-delivery .floor { background:linear-gradient(#E3D9C8 0 26%, #C9BBA3 26% calc(26% + 2px), transparent calc(26% + 2px)), #3C352D; z-index:3; }
+/* texture: pavement band keeps the shared card tile (on ::before, which also keeps the horizon hairline), road below it gets asphalt grit (::after) */
+#s-delivery .floor::before { height:26%; background:url(../../media/tex/floor-card.webp) 0 0 / 320px 320px; box-shadow:inset 0 1px 0 rgba(0,0,0,.12); }
+#s-delivery .floor::after { top:calc(26% + 2px); background-image:url(../../media/tex/asphalt.webp); background-size:256px 256px; }
+#s-delivery .lane { position:absolute; left:0; right:0; top:64%; height:5px; background:repeating-linear-gradient(90deg, #F1ECE2 0 5vw, transparent 5vw 9vw); opacity:.7; }
+
+/* city */
+#s-delivery .city { position:absolute; inset:0; }
+#s-delivery .bld { position:absolute; display:block; left:var(--x); width:var(--w); height:var(--h); bottom:30%; background-color:var(--c); background-image:var(--win), url(../../media/tex/wall-paper.webp); background-size:30px 38px, 384px 384px;
+  border-radius:3px 3px 0 0; box-shadow:inset 0 5px 0 rgba(255,255,255,.35), 0 12px 22px -16px rgba(40,28,10,.5); }
+/* b1-b4 are placed by JS (left of the facade); b5 is the screenshot facade (left/width/height by JS); b6 carries the billboard (--b6h by JS) */
+#s-delivery .b1 { --x:0;    --w:9vw;  --h:14vh; --c:#FFE9A6; }
+#s-delivery .b2 { --x:6vw;  --w:9vw;  --h:20vh; --c:#DDBB62; }
+#s-delivery .b3 { --x:12vw; --w:10vw; --h:16vh; --c:#F2CB55; }
+#s-delivery .b4 { --x:17vw; --w:10vw; --h:21vh; --c:#FFEFB5; }
+#s-delivery .b5 { --x:20vw; --w:34vw; --h:30vh; --c:#E3C673; background-image:none; }
+#s-delivery .b6 { --x:55vw; --w:45vw; --h:var(--b6h, 22vh); --c:#EDC445; }
+#s-delivery .b7 { --x:48vw; --w:10vw; --h:36vh; --c:#FFE79A; }
+#s-delivery .b8 { --x:52vw; --w:7vw;  --h:12vh; --c:#6A5E3A; z-index:-1; }
+
+/* posters on the facade */
+#s-delivery .poster { position:absolute; width:40%; padding:4px; display:block; transform-origin:50% 50%; }
+#s-delivery .poster img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#ddd; }
+/* size and position of the four are set by JS (layout()), these are the fallbacks */
+#s-delivery .p1 { left:6%;  top:9%;  rotate:-2.5deg; }
+#s-delivery .p2 { left:52%; top:11%; rotate:2deg; }
+#s-delivery .p3 { left:7%;  top:44%; rotate:1.8deg; }
+#s-delivery .p4 { left:51%; top:46%; rotate:-1.6deg; }
+
+/* billboard standing on the roof */
+#s-delivery .city { --bbw:44vw; }
+#s-delivery .bb { position:absolute; left:56vw; width:var(--bbw); bottom:calc(30% + var(--b6h, 22vh) + 1px); height:0; }
+#s-delivery .bb .post { position:absolute; bottom:0; width:10px; height:26px; background:#16130F; }
+#s-delivery .bb .post.l { left:18%; } #s-delivery .bb .post.r { right:18%; }
+#s-delivery .bbs { position:absolute; left:0; right:0; bottom:26px; aspect-ratio:16/9; padding:6px; border-radius:10px; }
+#s-delivery .bbs video { width:100%; height:100%; object-fit:cover; display:block; }
+#s-delivery .bb-vol { position:absolute; left:16px; bottom:42px; padding:8px 13px; font-size:11px; background:var(--paper,#F1ECE2); z-index:3; pointer-events:auto; }
+#s-delivery .bb-vol:focus-visible { outline:2px solid var(--cube); outline-offset:2px; }
+#s-delivery .bb-tag { position:absolute; left:-10px; bottom:calc(26px + var(--bbw)*0.5625 - 4px); padding:5px 8px; font-size:11px; rotate:-3deg; z-index:2; }
+
+/* scooter */
+#s-delivery .moto { position:absolute; left:0; bottom:4.5vh; width:clamp(170px, 19vw, 290px); z-index:4; will-change:transform; }
+#s-delivery .lean { position:relative; }
+#s-delivery .lean > svg:first-child { width:100%; height:auto; }
+#s-delivery .moto .pkg { position:absolute; left:10%; top:2%; width:15%; height:auto; aspect-ratio:1; rotate:-6deg; }
+
+/* title and copy */
+#s-delivery .title { position:absolute; left:var(--gx); top:var(--gy); z-index:20; visibility:hidden; }
+#s-delivery .title .display { font-size:clamp(56px, 10vw, 150px); color:var(--ink); }
+#s-delivery .title .meta { margin:14px 0 0; color:var(--ink-2); }
+#s-delivery .say { visibility:hidden; }
+#s-delivery .col { position:absolute; left:var(--gx); top:var(--gy); z-index:20; visibility:hidden; }
+#s-delivery .col .say { position:relative; left:auto; top:auto; }
+#s-delivery .links { margin:22px 0 0; display:flex; gap:10px; flex-wrap:wrap; visibility:hidden; }
+
+/* toys */
+#s-delivery .toys { position:absolute; inset:0; z-index:15; pointer-events:none; }
+#s-delivery .thing { position:absolute; left:0; top:0; width:clamp(78px, 8vw, 118px); aspect-ratio:1; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; will-change:transform; visibility:hidden;
+  filter:drop-shadow(0 3px 2px rgba(40,28,10,.5)); }
+#s-delivery .thing:active { cursor:grabbing; }
+#s-delivery .thing img { width:100%; height:100%; pointer-events:none; }
+#s-delivery .tip { position:absolute; margin:-.6em 0 0 -1.4em; color:#fff; font-size:14px; font-weight:700; z-index:2; pointer-events:none;
+  text-shadow:0 2px 0 rgba(0,0,0,.4); animation:dgTip .95s var(--ease-out) forwards; }
+@keyframes dgTip { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-46px); } }
+
+@media (max-width: 760px) {
+  #s-delivery .title .display { font-size:clamp(52px, 17vw, 84px); }
+  #s-delivery .b1 { --x:0;    --w:20vw; --h:15vh; }
+  #s-delivery .b2 { --x:18vw; --w:22vw; --h:21vh; }
+  #s-delivery .b3 { --x:38vw; --w:20vw; --h:17vh; }
+  #s-delivery .b4 { --x:56vw; --w:22vw; --h:23vh; }
+  #s-delivery .b5 { --x:76vw; --w:24vw; --h:19vh; }
+  #s-delivery .b6 { --x:4vw;  --w:92vw; --h:3vh; --c:#EDC445; }
+  #s-delivery .b7 { --x:78vw; --w:22vw; --h:14vh; }
+  #s-delivery .b8 { display:none; }
+  #s-delivery .poster { display:none; }
+  #s-delivery .city { --bbw:90vw; }
+  #s-delivery .bb { left:5vw; bottom:calc(30% + 3vh + 1px); }
+  #s-delivery .moto { width:190px; bottom:3.5vh; }
+  #s-delivery .thing { width:76px; }
+}

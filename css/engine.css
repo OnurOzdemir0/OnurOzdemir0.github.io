@@ -1,0 +1,89 @@
+/* engine.css: HUD, index, transitions, grain. Owned by js/film.next.js.
+   HUD lives in the top 72px (60px under 760px wide); the progress line in the bottom 24px. */
+
+/* ---------- HUD ---------- */
+#hud { height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:0 var(--gx); color:#F1ECE2; mix-blend-mode:difference; pointer-events:none; }
+#hud a, #hud button { pointer-events:auto; }
+.hud-id { display:flex; align-items:baseline; gap:14px; min-width:0; white-space:nowrap; }
+.hud-name { font-family:var(--sans); font-weight:800; font-size:17px; letter-spacing:-.02em; text-decoration:none; }
+.hud-crumb { font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.8;
+  overflow:hidden; text-overflow:ellipsis; }
+.hud-btns { display:flex; gap:8px; flex:none; }
+.hud-btn { display:inline-flex; align-items:center; height:32px; padding:0 14px; border:0; border-radius:999px; background:transparent; cursor:pointer;
+  font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; color:inherit;
+  box-shadow:inset 0 0 0 1.5px currentColor; transition:background .2s, color .2s; }
+.hud-btn:hover, .hud-watch[aria-pressed="true"] { background:#F1ECE2; color:#000; }
+.hud-btn:focus-visible, .hud-name:focus-visible, .ix-card:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.hud-bar { position:fixed; left:0; right:0; bottom:0; height:3px; pointer-events:none; }
+.hud-bar i { display:block; height:100%; background:#F1ECE2; transform-origin:0 50%; transform:scaleX(0); }
+
+html.is-frozen #hud, html.is-frozen #index { display:none !important; }
+html.ix-open, html.ix-open body { overflow:hidden; }
+
+/* ---------- Index ---------- */
+#index { background:var(--paper); color:var(--ink); overflow:auto; overscroll-behavior:contain; padding:0 var(--gx) 48px; perspective:1400px; }
+#index[hidden] { display:none; }
+.ix-head { position:sticky; top:0; z-index:2; height:72px; display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(var(--paper) 75%, transparent); }
+.ix-title { margin:0; font-weight:850; font-size:28px; letter-spacing:-.04em; }
+.ix-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; padding-top:12px; }
+.ix-card { display:flex; flex-direction:column; gap:0; padding:0; border:0; border-radius:10px; overflow:hidden; cursor:pointer; text-align:left;
+  background:#FBF8F2; box-shadow:0 1px 0 rgba(0,0,0,.04), 0 14px 30px -18px rgba(40,28,10,.5), inset 0 0 0 1px var(--line);
+  transition:transform .35s var(--ease-out); will-change:transform; }
+.ix-card:hover { transform:translateY(-4px) rotate(-.6deg); }
+.ix-img { display:block; aspect-ratio:4 / 3; background:var(--c); overflow:hidden; }
+.ix-img img { width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease-out); }
+.ix-card:hover .ix-img img { transform:scale(1.05); }
+.ix-meta { display:flex; align-items:center; gap:10px; padding:12px 14px 14px; }
+.ix-meta::after { content:""; width:12px; height:12px; border-radius:3px; background:var(--c); margin-left:auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15); }
+.ix-no { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--ink-2); }
+.ix-name { font-weight:750; font-size:17px; letter-spacing:-.02em; }
+.ix-card.is-here { box-shadow:0 14px 30px -18px rgba(40,28,10,.5), inset 0 0 0 2px var(--ink); }
+.ix-card.is-here .ix-no::after { content:" · here"; }
+
+.ix-flood { position:fixed; z-index:300; background:var(--c); color:var(--fg); pointer-events:none; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+
+/* ---------- Transitions (#fx) ---------- */
+#fx > * { position:absolute; inset:0; }
+.fx-cover { background:var(--ink); }
+.fx-flood { overflow:hidden; }
+.fx-cube { position:absolute; left:50%; top:50%; width:88px; height:88px; margin:-44px 0 0 -44px; will-change:transform; }
+.fx-cube svg { width:100%; height:100%; overflow:visible; }
+.fx-fill { position:absolute; left:6%; top:4%; width:88%; height:86%; border-radius:20px; background:var(--c); opacity:0; }
+.fx-sheet, .ix-flood { --fg:#F1ECE2; }
+.fx-sheet { position:absolute; inset:0; background:var(--c); color:var(--fg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.fx-no { font-family:var(--mono); font-weight:500; font-size:13px; letter-spacing:.14em; }
+.fx-name { font-family:var(--sans); font-weight:850; font-size:clamp(48px, 9vw, 140px); letter-spacing:-.045em; line-height:.9; }
+
+.fx-plate { overflow:hidden; display:flex; align-items:center; justify-content:center;
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--c) 45%, transparent) 0 36px, transparent 36px 72px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent) 0 36px, transparent 36px 72px),
+    #F7F1E6; }
+.fx-cam { display:flex; align-items:center; justify-content:center; width:100%; height:100%; will-change:transform; }
+.fx-dish { --d:min(46vh, 70vw); width:var(--d); height:var(--d); flex:none; border-radius:50%; padding:calc(var(--d) * .07); background:#FFFDF8;
+  box-shadow:0 30px 60px -20px rgba(40,28,10,.55), inset 0 0 0 10px #F2EBDD, inset 0 0 0 11px rgba(0,0,0,.06); }
+.fx-dish img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+
+/* ---------- Grain ---------- */
+#grain { will-change:transform; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 759px) {
+  #hud { height:60px; padding:0 16px; gap:8px; }
+  .hud-id { flex-direction:column; align-items:flex-start; gap:2px; }
+  .hud-name { font-size:15px; }
+  .hud-crumb { font-size:10px; }
+  .hud-btns { gap:6px; }
+  .hud-btn { height:30px; padding:0 10px; font-size:10px; letter-spacing:.08em; }
+  .ix-head { height:60px; }
+  .ix-title { font-size:22px; }
+  .ix-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .ix-name { font-size:15px; }
+  .ix-meta { padding:10px 10px 12px; gap:8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ix-card, .ix-img img { transition:none; }
+}

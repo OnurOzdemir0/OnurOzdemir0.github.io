@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "635491019466",
+    "firebase_url": "https://motocargoo-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "motocargoo",
+    "storage_bucket": "motocargoo.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:635491019466:android:2be73111aa10063ebd6233",
+        "android_client_info": {
+          "package_name": "com.DefaultCompany.MotoKurye"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDi8Aeb-3_bV8F6TPO0VyHB1kICbSqVtjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

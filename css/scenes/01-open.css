@@ -1,0 +1,147 @@
+/* 01 open: the paper room, the name, the blast board on a plinth. */
+#s-open .set { isolation: isolate; }
+#s-open .o-dark { position: absolute; inset: 0; background: var(--ink); z-index: 1; pointer-events: none; }
+#s-open .o-sh { position: absolute; left: -12%; right: -12%; bottom: -8px; height: 16px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--shadow), transparent); transform-origin: 50% 50%; }
+
+/* title */
+#s-open .o-title { position: absolute; left: var(--gx); top: 13vh; z-index: 5; margin: 0; }
+#s-open .o-who { display: block; margin: 0 0 1.4vh; color: var(--ink-2); }
+#s-open .o-name { font-size: clamp(56px, 9.6vw, 160px); }
+#s-open .o-ln { display: block; overflow: hidden; padding-top: .2em; margin-top: -.1em; padding-bottom: .06em; margin-bottom: -.06em; }
+#s-open .o-ln > span { display: block; will-change: transform; }
+
+/* the cube, resting on the floor under the title */
+#s-open .o-cube { --x: calc(60vw - min(29vw, 43vh) * .06 - 74px); --y: 19%; --w: 56px; z-index: 6; }
+#s-open .say { top: 50vh; }
+#s-open .o-drop { transform-origin: 50% 100%; }
+#s-open .o-cube .cube { --s: 56px; width: 56px; height: 56px; }
+
+/* glance labels, dealt onto the floor */
+#s-open .o-tags { position: absolute; left: var(--gx); bottom: 6vh; margin: 0; padding: 0; list-style: none; display: flex; gap: 14px; z-index: 6; }
+#s-open .o-tags li { padding: 12px 14px 11px; display: flex; flex-direction: column; gap: 6px; }
+#s-open .o-tags li:nth-child(1) { transform: rotate(-1.2deg); }
+#s-open .o-tags li:nth-child(2) { transform: rotate(.8deg); }
+#s-open .o-tags li:nth-child(3) { transform: rotate(-.5deg); }
+#s-open .o-tags b { font-weight: 750; font-size: 21px; letter-spacing: -.025em; line-height: 1; }
+#s-open .o-tags .meta { font-size: 10.5px; color: var(--ink-2); }
+
+/* cabinet */
+#s-open .o-cab { position: absolute; left: 60vw; bottom: 19%; width: min(29vw, 43vh); z-index: 4; }
+#s-open .o-cabsh { position: absolute; left: -10%; right: -10%; bottom: -14px; height: 28px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--shadow), transparent); z-index: 3; }
+#s-open .o-unit { position: relative; z-index: 4; transform-origin: 50% 100%; }
+#s-open .o-screen { position: relative; border-radius: 22px; background: var(--ink); padding: 9px;
+  box-shadow: 0 22px 44px -22px rgba(40,28,10,.6), 0 2px 0 rgba(255,255,255,.07) inset; }
+#s-open .o-board { position: relative; width: 100%; aspect-ratio: 1 / 1.1; border-radius: 14px; overflow: hidden; pointer-events: none;
+  background: #26211A;
+  --text: #F1ECE2; --muted: #B9B1A2; --surface: #2A241C; --line: rgba(255,255,255,.14); --line2: rgba(255,255,255,.24);
+  --stage: #16130F; --body: #D8D1C4; --accent: #FFC21A; --accent-text: #FFC21A; --accent-ink: #16130F; --accent-hover: #FFD24D; }
+#s-open .o-board.is-live { pointer-events: auto; }
+#s-open .o-board[data-state="fallback"] { background: #26211A url(../../media/blockjam-game.jpg) center 62% / cover no-repeat; }
+#s-open .o-board canvas { touch-action: none; }
+#s-open .o-plinth { position: relative; width: 112%; margin-left: -6%; height: 9vh; border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(#3A332A 0 7px, #231E17 7px); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset; }
+#s-open .o-plate { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: max-content; max-width: 88%; text-align: center;
+  padding: 7px 12px; font-size: 10.5px; }
+
+/* contents: a full-height receipt, printed on the left; the name makes way */
+#s-open .o-toc { position: absolute; left: calc(var(--gx) + 1vw); top: 6vh; height: 90vh; width: clamp(340px, 40vw, 620px); z-index: 7;
+  visibility: hidden; transform-origin: 50% 0; filter: drop-shadow(0 22px 22px rgba(40,28,10,.22)) drop-shadow(0 2px 2px rgba(40,28,10,.12)); }
+#s-open .o-rc { --z: 7px; position: relative; height: 100%; container-type: inline-size; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.2vh;
+  padding: calc(var(--z) + 2.6vh) 7% calc(var(--z) + 2vh);
+  font-family: var(--receipt, var(--mono)); font-size: clamp(10.5px, min(1.62vh, 1.12vw), 16px); line-height: 1.3; letter-spacing: .01em; color: #24201B;
+  background:
+    linear-gradient(180deg, transparent 31.6%, rgba(60,45,25,.07) 32%, rgba(255,255,255,.55) 32.25%, transparent 33.2%),
+    linear-gradient(180deg, transparent 66.2%, rgba(255,255,255,.5) 66.5%, rgba(60,45,25,.07) 66.75%, transparent 67.8%),
+    linear-gradient(100deg, rgba(255,255,255,.35), transparent 30%, rgba(60,45,25,.045) 70%, transparent),
+    #F6F3EE;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x,
+                conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(2 * var(--z)) 51% repeat-x;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x,
+                conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(2 * var(--z)) 51% repeat-x; }
+#s-open .o-rc::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: url(../../media/tex/receipt.webp) 0 0 / 512px 512px; mix-blend-mode: multiply; opacity: .9; }
+#s-open .o-rc > * { position: relative; z-index: 1; }
+#s-open .o-rc p { margin: 0; }
+#s-open .o-rc-top { text-align: center; }
+#s-open .o-rc-logo { font-size: 13.2cqi; line-height: .95; letter-spacing: -.05em; white-space: nowrap; color: #16130F; }
+#s-open .o-rc-sub { margin-top: .7em !important; text-transform: uppercase; letter-spacing: .14em; font-size: .86em; }
+#s-open .o-rc-meta p, #s-open .o-ln2 { display: flex; justify-content: space-between; gap: 1em; }
+#s-open .o-rc-meta span { flex: 1 1 0; }
+#s-open .o-rc-order { border-top: 1px dashed rgba(36,32,27,.5); padding-top: .9em; }
+#s-open .o-toc ol { list-style: none; margin: -.6em 0 0; padding: 0; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
+#s-open .o-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .8em; }
+#s-open .o-go { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 0 1.2ch; text-align: left; font: inherit; color: inherit;
+  background: none; border: 0; padding: .15em 0; cursor: pointer; }
+#s-open .o-it { display: flex; flex-direction: column; min-width: 0; }
+#s-open .o-nm { display: flex; align-items: baseline; gap: .6ch; font-weight: 700; font-size: 1.08em; }
+#s-open .o-nm::after { content: ""; flex: 1 1 auto; min-width: 2ch; border-bottom: 1.5px dotted rgba(36,32,27,.45); translate: 0 -.25em; }
+#s-open .o-ds { padding-left: 1ch; color: rgba(36,32,27,.72); font-size: .92em; text-wrap: balance; }
+#s-open .o-go:hover .o-nm, #s-open .o-go:focus-visible .o-nm { text-decoration: underline 2px; text-decoration-color: var(--cube); text-underline-offset: .25em; }
+#s-open .o-play { font: inherit; font-weight: 700; font-size: .92em; letter-spacing: .08em; text-transform: uppercase; color: #16130F;
+  border: 0; cursor: pointer; padding: .2em .55em .15em; margin-top: .1em; border-radius: 2px;
+  background: linear-gradient(100deg, transparent 0 3%, var(--cube) 5% 95%, transparent 97%); rotate: -1.5deg; transition: rotate .2s, transform .2s var(--ease-out); }
+#s-open a.o-play { text-decoration: none; display: inline-block; }
+#s-open .o-play::after { content: " \25B8"; }
+#s-open .o-play:hover { rotate: 0deg; transform: scale(1.06); }
+#s-open .o-play.o-nil { background: none; rotate: 0deg; cursor: default; color: rgba(36,32,27,.45); font-weight: 500; letter-spacing: .02em; }
+#s-open .o-play.o-nil::after { content: none; }
+#s-open .o-rc-sum { border-top: 1px dashed rgba(36,32,27,.5); padding-top: .8em; display: flex; flex-direction: column; gap: .1em; }
+#s-open .o-rc-sum .o-ln2 span:first-child { flex: 0 0 auto; }
+#s-open .o-rc-sum .o-ln2 span:last-child { text-align: right; }
+#s-open .o-tot { margin-top: .5em !important; padding-top: .5em; border-top: 1px dashed rgba(36,32,27,.5); font-weight: 700; font-size: 1.12em; }
+#s-open .o-rc-foot { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .6em; }
+#s-open .o-bar { display: block; width: 62%; height: 3.4vh; max-height: 34px; opacity: .85;
+  background: repeating-linear-gradient(90deg, #16130F 0 2px, transparent 2px 4px, #16130F 4px 5px, transparent 5px 8px, #16130F 8px 11px, transparent 11px 12px, #16130F 12px 13px, transparent 13px 16px, #16130F 16px 17px, transparent 17px 21px); }
+#s-open .o-rc-fine { font-size: .8em; letter-spacing: .3em; opacity: .7; }
+#s-open .o-go:focus-visible, #s-open .o-play:focus-visible { outline: 2px solid var(--cube-lo); outline-offset: 2px; }
+/* a chapter with sub-items: each game on its own line, with its own Play */
+#s-open .o-sub { grid-column: 1 / -1; list-style: none; margin: .15em 0 0; padding: 0 0 0 4.2ch; display: flex; flex-direction: column; gap: .15em; }
+#s-open .o-sub li { display: flex; justify-content: space-between; align-items: center; gap: .8em; }
+#s-open .o-sg { display: block; padding: .1em 0; color: rgba(36,32,27,.82); font-size: .98em; }
+#s-open .o-sg:hover, #s-open .o-sg:focus-visible { text-decoration: underline 2px; text-decoration-color: var(--cube); text-underline-offset: .25em; }
+#s-open .o-sub .o-play { margin-top: 0; padding: .05em .5em 0; }
+#s-open .o-sub .o-sg { padding: 0; }
+
+@media (max-width: 760px) {
+  #s-open .o-toc { left: 5vw; right: 5vw; width: auto; top: 9vh; height: 84vh; }
+  #s-open .o-rc { font-size: clamp(10.5px, 1.6vh, 13.5px); line-height: 1.3; gap: .6vh; padding: calc(var(--z) + 2.4vh) 6% calc(var(--z) + 2.2vh); }
+  #s-open .o-bar, #s-open .o-rc-fine { display: none; }
+  #s-open .o-title { top: 11vh; }
+  #s-open .o-name { font-size: 15.5vw; }
+  #s-open .o-cube { --y: 16%; --w: 40px; --x: calc(50vw - min(60vw, 36vh) * .56 - 46px); }
+  #s-open .o-cube .cube { --s: 40px; width: 40px; height: 40px; }
+  #s-open .o-tags { bottom: 3.4vh; gap: 8px; left: 4vw; right: 4vw; }
+  #s-open .o-tags li { padding: 8px 9px 8px; gap: 4px; flex: 1 1 0; min-width: 0; }
+  #s-open .o-tags b { font-size: 13px; line-height: 1.1; }
+  #s-open .o-tags .meta { font-size: 9px; letter-spacing: .06em; }
+  #s-open .o-cab { left: 50%; translate: -50% 0; width: min(60vw, 36vh); bottom: 16%; }
+  #s-open .o-plinth { height: 6.4vh; }
+  #s-open .o-plate { font-size: 9px; padding: 5px 8px; }
+  #s-open .o-screen { padding: 7px; border-radius: 18px; }
+}
+@media (max-width: 760px) { #s-open .say { top: 31vh; } }
+
+/* audit: plate and the toy's goal line never leave an orphan or collide on a narrow board */
+#s-open .o-plate { text-wrap: balance; }
+@media (max-width: 760px) {
+  #s-open .o-tags { bottom: 4.6vh; }
+  #s-open .bh-goal { width: 64%; }
+  #s-open .bh-goal-t { display: block; white-space: normal; font-size: 12px; }
+  #s-open .bh-goal-t > * { display: inline; }
+  #s-open .bh-goal-t .bh-dot { display: inline-block; vertical-align: .05em; margin-right: 6px; }
+  #s-open .bh-count { margin-left: 4px; }
+  #s-open .bh-stats { gap: 10px; }
+  #s-open .o-rc::before { opacity: .72; }
+}
+
+/* scroll cue: bottom right from the first frame */
+#s-open .o-cue { position: absolute; inset: 0; z-index: 8; margin: 0; padding: 0 var(--gx); pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  font-size: min(23vw, 46vh); font-weight: 700; line-height: .88; letter-spacing: -.02em; text-transform: uppercase; color: #F1ECE2; }
+#s-open .o-cue span { display: flex; align-items: center; gap: .08em; white-space: nowrap; }
+#s-open .o-cue i { font-style: normal; display: inline-block; animation: o-nudge 1.4s ease-in-out infinite; }
+@keyframes o-nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(.18em); } }
+@media (prefers-reduced-motion: reduce) { #s-open .o-cue i { animation: none; } }

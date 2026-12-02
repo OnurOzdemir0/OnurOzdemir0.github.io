@@ -1,0 +1,107 @@
+/* 07 more: a shelf of tapes, then a passport. Scoped to #s-more. */
+#s-more { color: var(--paper); }
+#s-more .set { --wall: #5B3A8C; --floor: #3A2461; }
+#s-more .wall { background: radial-gradient(120% 90% at 70% 40%, #6B47A0, #5B3A8C 55%, #4E3079); }
+#s-more .floor { background: linear-gradient(rgba(0,0,0,.25), transparent 38%), #3A2461; }
+#s-more .floor::before { background: rgba(255,255,255,.12); }
+#s-more .floor::after { opacity: .6; }
+
+/* copy block (top left) */
+#s-more .copy { position: absolute; left: var(--gx); top: max(80px, 12vh); width: min(32vw, 470px); z-index: 6; visibility: hidden; }
+#s-more .copy .tag-m { margin: 0 0 12px; color: var(--cube); }
+#s-more .copy .ttl { margin: 0; font-family: var(--sans); font-weight: 850; letter-spacing: -.04em; line-height: .92; font-size: clamp(32px, 3.9vw, 62px); color: var(--paper); }
+#s-more .copy .say { position: static; max-width: 24ch; margin: 18px 0 0; color: var(--paper); visibility: hidden; font-size: clamp(20px, 2.1vw, 32px); }
+#s-more .copy .lnks { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 20px 0 0; }
+#s-more .copy .lnks a { color: var(--paper); transition: transform .25s var(--ease-out), background .25s, color .25s; }
+#s-more .copy .lnks a:hover { background: var(--paper); color: var(--ink); }
+#s-more .copy .lnks a:focus-visible { outline: 2px solid var(--cube-lo); outline-offset: 2px; }
+#s-more .copy.intro .ttl { font-size: clamp(48px, 9vw, 150px); }
+
+/* rigs */
+#s-more .rig { position: absolute; bottom: 9vh; transform-origin: 100% 100%; transform: scale(var(--k, 1)); }
+#s-more .rig-in { position: absolute; inset: 0; transform-origin: 50% 100%; }
+#s-more .rig-in > * { position: absolute; }
+
+/* the shelf */
+#s-more .shelf { left: 0; bottom: 0; width: 520px; height: 262px; background: linear-gradient(#2A1A47, #34205A); border-radius: 6px 6px 0 0; box-shadow: inset 0 0 0 10px #4B3270, 0 20px 30px -12px rgba(0,0,0,.5); }
+#s-more .shelf-top { left: -8px; bottom: 262px; width: 536px; height: 12px; border-radius: 4px; background: #4B3270; }
+#s-more .shelf-board { left: 10px; bottom: 10px; width: 500px; height: 6px; background: #2A1A47; }
+/* a yellow cube resting on the shelf top, with a contact shadow */
+#s-more .sh-cube { left: 458px; bottom: 274px; --s: 40px; }
+#s-more .sh-cube-sh { left: 444px; bottom: 270px; width: 68px; height: 12px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+#s-more .spine { bottom: 16px; width: 52px; height: 196px; border-radius: 4px; background: linear-gradient(90deg, #0F0D16, #1E1B28 40%, #0F0D16); box-shadow: 0 6px 10px -4px rgba(0,0,0,.6); transform-origin: 50% 100%; }
+#s-more .spine .lb { position: absolute; left: 7px; right: 7px; top: 12px; bottom: 12px; background: #F1ECE2; border-radius: 2px; border-top: 5px solid var(--lc, #FFC21A); }
+#s-more .spine .lb span { position: absolute; inset: 6px 0 4px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; font: 700 14px/38px var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; }
+#s-more .spine .cube { position: absolute; left: 50%; bottom: 14px; margin-left: -12px; --s: 24px; }
+
+/* the big visual: a tape-label frame, sized and placed by the scene script */
+#s-more .vis { position: absolute; z-index: 5; box-sizing: border-box; padding: var(--pad, 10px) var(--pad, 10px) 0; border-radius: 14px; border-bottom: 8px solid var(--lc, #FFC21A); background: linear-gradient(#1C1A26, #0F0D16); box-shadow: 0 34px 40px -16px rgba(0,0,0,.7), 0 8px 14px -6px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.07); transform-origin: 50% 50%; }
+#s-more .vis-in { position: relative; width: 100%; height: calc(100% - var(--pad, 10px)); overflow: hidden; border-radius: 6px; background: #0B0A10; container-type: size; }
+#s-more .vis-in img { position: absolute; max-width: none; border-radius: 0; }
+#s-more .vis .scr { position: absolute; bottom: -5px; width: 5px; height: 5px; border-radius: 50%; background: rgba(0,0,0,.45); }
+#s-more .vis .scr.l { left: 14px; } #s-more .vis .scr.r { right: 14px; }
+#s-more .vis.is-card .vis-in { background: #F1ECE2; color: var(--ink); }
+#s-more .card { position: absolute; inset: 0; padding: 6cqh 5cqw; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background:
+  repeating-linear-gradient(135deg, rgba(91,58,140,.05) 0 2px, transparent 2px 9px), #F1ECE2; }
+#s-more .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.6cqw; background: var(--lc); }
+#s-more .card .k { position: relative; margin: 0; font: 700 max(10px, 2.3cqw)/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: rgba(22,19,15,.6); }
+#s-more .card .h { position: relative; font: 850 max(22px, 7.6cqw)/.92 var(--sans); letter-spacing: -.04em; color: var(--ink); }
+#s-more .card .chips { position: relative; display: flex; flex-wrap: wrap; gap: 1.2cqw; margin: 0; padding: 0; list-style: none; }
+#s-more .card .chips li { padding: .9cqw 2.2cqw; border-radius: 999px; font: 700 max(10px, 2.3cqw)/1.1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); box-shadow: inset 0 0 0 2px var(--lc); }
+#s-more .card .wm { position: absolute; right: 2cqw; bottom: -3cqw; font: 850 24cqw/1 var(--sans); letter-spacing: -.06em; color: var(--lc); opacity: .2; }
+#s-more .card .rules { position: absolute; left: 5cqw; right: 5cqw; bottom: 14cqh; display: none; }
+#s-more .card.jam { padding-right: 38cqw; }
+#s-more .card .podium { position: absolute; right: 4cqw; bottom: 0; width: 30cqw; height: 66cqh; display: flex; align-items: flex-end; gap: .8cqw; }
+#s-more .podium b { position: relative; flex: 1; border-radius: 4px 4px 0 0; background: rgba(22,19,15,.16); }
+#s-more .podium .p1 { height: 100%; } #s-more .podium .p3 { height: 42%; }
+#s-more .podium .p2 { height: 70%; background: var(--lc); order: -1; }
+#s-more .podium .p3 { order: 1; } #s-more .podium .p1 { order: 0; }
+#s-more .podium em { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: 850 max(20px, 8cqw)/1 var(--sans); font-style: normal; color: #fff; }
+#s-more .podium .cube { position: absolute; left: 50%; bottom: 100%; margin-left: calc(var(--s) / -2); --s: 7.5cqw; }
+
+/* the passport: an open booklet lying on the floor */
+#s-more .pp-shadow { left: 3%; right: 3%; bottom: -14px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+#s-more .pp-book { left: 0; right: 0; bottom: 0; display: flex; padding: 12px; border-radius: 12px; background: linear-gradient(135deg, #2A1747, #1F1036); box-shadow: 0 6px 0 #170C29, 0 24px 30px -12px rgba(0,0,0,.55); }
+#s-more .pp-page { position: relative; flex: 1; min-height: 330px; padding: 20px 24px; color: var(--ink);
+  background: radial-gradient(circle at 20% 0%, rgba(255,255,255,.5), transparent 60%), repeating-linear-gradient(135deg, rgba(91,58,140,.05) 0 2px, transparent 2px 9px), #EFE6CF; }
+#s-more .pp-l { border-radius: 6px 0 0 6px; }
+#s-more .pp-r { border-radius: 0 6px 6px 0; }
+#s-more .pp-l::after, #s-more .pp-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 44px; pointer-events: none; }
+#s-more .pp-l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(60,40,20,.28)); border-radius: 0 3px 3px 0; }
+#s-more .pp-r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(60,40,20,.28)); }
+#s-more .pp-r::before { content: ""; position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; background: linear-gradient(135deg, transparent 50%, rgba(60,40,20,.16) 50%); }
+#s-more .pp-top { margin: 0; color: rgba(22,19,15,.5); }
+#s-more .stamp { position: absolute; margin: 0; padding: 14px 16px; border: 3px solid var(--sc); border-radius: 12px; color: var(--sc); font: 500 18px/1.2 var(--cond); letter-spacing: .04em; box-shadow: inset 0 0 0 2px #EFE6CF, inset 0 0 0 3.5px var(--sc); mix-blend-mode: multiply;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.06 .09' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.85'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.06 .09' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.85'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  -webkit-mask-size: 200px; mask-size: 200px; }
+#s-more .stamp b { display: block; margin-bottom: 4px; font: 800 22px/1.1 var(--cond); letter-spacing: .08em; text-transform: uppercase; }
+#s-more .s1 { left: 30px; top: 90px; width: 330px; }
+#s-more .s2 { right: 24px; top: 70px; width: 300px; }
+#s-more .s3 { position: absolute; left: -80px; bottom: 30px; width: 370px; z-index: 2; }
+#s-more .s3 .stamp { position: relative; }
+#s-more .s3 .cube { position: absolute; left: 50%; top: 50%; margin: -22px 0 0 -22px; --s: 44px; }
+
+@media (max-width: 760px) {
+  #s-more .pp-book { flex-direction: column; }
+  #s-more .pp-page { flex: none; min-height: 0; height: 292px; }
+  #s-more .pp-l { border-radius: 6px 6px 0 0; }
+  #s-more .pp-r { border-radius: 0 0 6px 6px; }
+  #s-more .pp-l::after { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 36px; background: linear-gradient(180deg, transparent, rgba(60,40,20,.28)); border-radius: 0; }
+  #s-more .pp-r::after { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 36px; background: linear-gradient(0deg, transparent, rgba(60,40,20,.28)); }
+  #s-more .stamp { font-size: 16px; padding: 10px 12px; }
+  #s-more .s1 { left: 22px; right: 22px; top: 70px; width: auto; }
+  #s-more .s2 { left: 22px; right: 22px; top: 62px; width: auto; }
+  #s-more .s3 { left: 18px; right: 18px; bottom: 28px; width: auto; }
+}
+
+@media (max-width: 760px) {
+  #s-more .copy { top: max(72px, 11vh); right: var(--gx); width: auto; }
+  #s-more .copy .tag-m { margin-bottom: 8px; }
+  #s-more .copy .ttl { font-size: clamp(30px, 9.4vw, 40px); }
+  #s-more .copy .say { margin-top: 10px; font-size: 19px; max-width: 28ch; }
+  #s-more .copy .lnks { margin-top: 12px; }
+  #s-more .copy .lnks a { padding: 7px 11px; font-size: 11px; }
+  #s-more .copy.intro .ttl { font-size: clamp(44px, 14vw, 64px); }
+  #s-more .rig { bottom: 4vh; }
+}

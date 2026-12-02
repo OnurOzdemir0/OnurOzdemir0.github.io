@@ -1,0 +1,86 @@
+/* 03 slotro: felt card table. Everything scoped under #s-slotro. */
+#s-slotro { --cw:clamp(96px, 10vw, 150px); background:#17473A; }
+#s-slotro .felt { position:absolute; inset:0;
+  background:url(../../media/tex/felt.webp) 0 0 / 256px 256px, radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,0) 35%, rgba(4,16,12,.62) 100%), linear-gradient(rgba(10,40,30,.34), rgba(10,40,30,.34)), url(../../media/slotro/felt-bg.jpg) 20% 0 / auto 128% no-repeat; /* cropped: the source has a corner sparkle mark */ }
+#s-slotro .tline { position:absolute; left:0; bottom:6vh; width:100%; height:44vh; opacity:.2; pointer-events:none; }
+#s-slotro .tline path { fill:none; stroke:#F1ECE2; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+#s-slotro .rail { position:absolute; left:0; right:0; bottom:0; height:6vh; z-index:30;
+  background:url(../../media/tex/wood.webp) 0 0 / 512px 128px, linear-gradient(#6b4524, #4a2d15 55%, #2e1b0c); box-shadow:0 -14px 28px -6px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,214,150,.25); }
+
+#s-slotro .logo { position:absolute; right:6vw; top:max(88px, 10vh); width:min(24vw, 340px); height:auto; filter:drop-shadow(0 8px 10px rgba(0,0,0,.4)); z-index:5; }
+#s-slotro .chipcube { --x:63vw; --y:14vh; --w:48px; height:90px; z-index:6; }
+#s-slotro .chipcube::after { left:-34%; right:-34%; bottom:-7px; height:16px; background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+#s-slotro .chipcube svg { --s:48px; position:absolute; left:0; width:48px; height:48px; }
+#s-slotro .chipcube .c0 { bottom:0; } #s-slotro .chipcube .c1 { bottom:14px; left:3px; transform:rotate(4deg); }
+#s-slotro .chipcube .c2 { bottom:28px; left:-2px; transform:rotate(-5deg); } #s-slotro .chipcube .c3 { bottom:42px; left:2px; transform:rotate(3deg); }
+
+/* deck and fan: anchored by their boxes, cards centred in the fan box */
+#s-slotro .deck { --x:calc(55vw - var(--cw) / 2); --y:14vh; --w:var(--cw); height:calc(var(--cw) * 1.5); z-index:4; }
+#s-slotro .deck img { position:absolute; left:0; top:0; width:100%; height:auto; filter:drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+#s-slotro .deck img:nth-child(1) { transform:translate(-4px, 4px); }
+#s-slotro .deck img:nth-child(2) { transform:translate(-2px, 2px); }
+#s-slotro .fan { position:absolute; left:calc(33vw - var(--cw) * 1.6); bottom:14vh; width:calc(var(--cw) * 3.2); height:calc(var(--cw) * 1.5); z-index:5; }
+#s-slotro .card { position:absolute; left:50%; top:50%; width:var(--cw); height:calc(var(--cw) * 1.5); margin:calc(var(--cw) * -.75) 0 0 calc(var(--cw) * -.5);
+  transform-style:preserve-3d; filter:drop-shadow(0 10px 8px rgba(0,0,0,.4)); }
+#s-slotro .card { pointer-events:none; }
+#s-slotro.sl-live .card { pointer-events:auto; cursor:pointer; touch-action:manipulation; }
+#s-slotro .card .ci { position:absolute; inset:0; transform-style:preserve-3d; }
+#s-slotro .card img { position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+#s-slotro .card .back { transform:rotateY(180deg); }
+#s-slotro .pixel { image-rendering:pixelated; image-rendering:crisp-edges; }
+
+/* subtitles sit on the felt */
+#s-slotro .say { text-shadow:0 2px 14px rgba(0,0,0,.35); }
+#s-slotro .say em { color:var(--cube); }
+/* "here" opens the in-page player, same as the Play it here button */
+#s-slotro .sl-here { all:unset; pointer-events:auto; cursor:pointer; color:var(--cube); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.15em; }
+#s-slotro .sl-here:hover { text-decoration-thickness:3px; }
+#s-slotro .sl-here:focus-visible { outline:2px solid var(--cube); outline-offset:3px; border-radius:2px; }
+/* the one-line pitch, set big */
+#s-slotro .say.a { max-width:none; right:var(--gx); font-size:clamp(44px, min(6.4vw, 11vh), 108px); line-height:1; letter-spacing:0; text-shadow:none; }
+/* Balatro + slots = [logo]: pixel face for the two game words, hard offset shadows like the game's UI */
+#s-slotro .eq { display:flex; flex-wrap:wrap; align-items:center; gap:.1em .24em; }
+#s-slotro .eq .w, #s-slotro .eq .op { font-family:var(--pixel); font-weight:700; }
+#s-slotro .eq .bal { color:var(--paper); text-shadow:.06em .06em 0 #E2424A, .12em .12em 0 #5a1319; }
+#s-slotro .eq .slt { color:var(--cube); text-shadow:.06em .06em 0 #2f7cf0, .12em .12em 0 #0f2c66; }
+#s-slotro .eq .op { color:rgba(241,236,226,.82); font-size:.8em; text-shadow:.07em .07em 0 rgba(0,0,0,.45); }
+#s-slotro .eq .res { display:flex; align-items:center; gap:.24em; }
+#s-slotro .eqlogo { display:block; height:1.3em; width:auto; margin:-.15em 0; filter:drop-shadow(0 .06em .08em rgba(0,0,0,.45)); }
+
+/* trailer in a frame at the table edge */
+#s-slotro .trailer { position:absolute; left:42vw; top:25vh; width:50vw; z-index:7; }
+#s-slotro .trailer .screen { position:relative; width:100%; aspect-ratio:16 / 9; padding:7px; border-radius:14px; box-shadow:0 30px 50px -22px rgba(0,0,0,.8), 0 0 0 2px #2a1a0c, 0 2px 0 rgba(255,255,255,.08) inset; }
+#s-slotro .tbar { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+#s-slotro .tbar > span { opacity:.85; }
+/* Sound toggle: the shared .btn-film.alt outlined pill, just smaller */
+#s-slotro .vol { padding:9px 15px; font-size:11px; }
+#s-slotro .vol:focus-visible { outline:2px solid var(--cube-lo); outline-offset:2px; }
+
+/* prints on the felt */
+/* size and place are set in JS (layPrints) to fill the free felt */
+#s-slotro .print { position:absolute; left:0; top:0; width:20vw; padding:6px 6px 7px; z-index:6; box-shadow:0 18px 26px -12px rgba(0,0,0,.65); }
+#s-slotro .print img { width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:2px; }
+
+#s-slotro .links { position:absolute; left:var(--gx); top:41vh; z-index:20; display:flex; flex-wrap:wrap; gap:10px; align-items:center; max-width:34vw; }
+#s-slotro .links .btn-film { background:var(--cube); color:var(--ink); }
+#s-slotro .links .btn-film.alt { background:transparent; color:var(--paper); }
+#s-slotro .links .note { flex-basis:100%; margin:6px 0 0; opacity:.7; }
+
+@media (max-width: 760px) {
+  #s-slotro { --cw:21vw; }
+  #s-slotro .logo { left:50%; right:auto; margin-left:-19vw; top:68px; width:38vw; }
+  #s-slotro .chipcube { --x:calc(94vw - 38px); --y:calc(100vh - 140px); --w:38px; height:64px; }
+  #s-slotro .chipcube svg { width:38px; height:38px; --s:38px; }
+  #s-slotro .chipcube .c1 { bottom:10px; } #s-slotro .chipcube .c2 { bottom:20px; } #s-slotro .chipcube .c3 { display:none; }
+  #s-slotro .deck { --x:calc(82vw - var(--cw) / 2); --y:12vh; }
+  #s-slotro .fan { left:calc(38vw - var(--cw) * 1.6); bottom:12vh; }
+  #s-slotro .trailer { left:6vw; top:33vh; width:88vw; }
+  #s-slotro .trailer .screen { padding:5px; border-radius:11px; }
+  #s-slotro .tbar { margin-top:8px; }
+  #s-slotro .links { top:62vh; max-width:88vw; }
+  #s-slotro .print { padding:4px 4px 5px; }
+  #s-slotro .say.a { font-size:clamp(30px, 9.4vw, 52px); }
+  #s-slotro .eq .res { flex-basis:auto; }
+  #s-slotro .rail { height:4vh; }
+  #s-slotro .tline { bottom:4vh; }
+}

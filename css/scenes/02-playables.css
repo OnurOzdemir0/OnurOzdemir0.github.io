@@ -1,0 +1,111 @@
+/* 02 playables. Everything scoped to #s-playables. One shelf with all three, a focus stage per game, the shelf again. */
+#s-playables { --wall: #F3E7C4; --floor: #E3D9C8; --shelf-top: #EBD9B0; --shelf-front: #C8AC7A; --gy: 9vh; }
+#s-playables .set { will-change: transform; }
+#s-playables .far {
+  position: absolute; left: 0; top: 0; width: 100%; height: 70%;
+  background: repeating-linear-gradient(90deg, transparent 0 139px, rgba(22,19,15,.055) 139px 140px);
+}
+#s-playables .rig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+/* type */
+#s-playables .pl-title { font-size: clamp(52px, min(8vw, 13vh), 132px); position: absolute; left: var(--gx); top: var(--gy); z-index: 20; color: var(--ink); }
+#s-playables .pl-title em { color: var(--ink); }
+#s-playables .pl-sub { position: absolute; left: var(--gx); top: calc(var(--gy) + clamp(52px, min(8vw, 13vh), 132px) * .86 + 46px); margin: 0; z-index: 20; color: var(--ink-2); }
+
+/* shelf */
+#s-playables .pl-plank {
+  position: absolute; border-radius: 3px;
+  background: url(../../media/tex/wood.webp) 0 0 / 512px 128px, linear-gradient(var(--shelf-top) 0 12px, var(--shelf-front) 12px);
+  box-shadow: 0 22px 26px -14px rgba(40,28,10,.4), inset 0 -2px 0 rgba(0,0,0,.12);
+}
+#s-playables .pl-br { position: absolute; width: 14px; height: 54px; background: #B89B69; clip-path: polygon(0 0, 100% 0, 0 100%); }
+#s-playables .pl-panel {
+  position: absolute; border-radius: 10px; background: var(--cube);
+  box-shadow: inset 0 0 0 1px rgba(22,19,15,.16), 0 24px 36px -22px rgba(40,28,10,.5);
+}
+
+/* placed objects */
+#s-playables .pl-obj { position: absolute; }
+#s-playables .pl-sh { position: absolute; left: 4%; right: 4%; bottom: 0; height: 12px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--shadow), transparent); }
+#s-playables .pl-in { position: absolute; inset: 0; }
+#s-playables .pl-v { position: absolute; inset: 0; }
+#s-playables .pl-pop { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#s-playables .pl-pop img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+#s-playables .pl-v > .screen { position: relative; width: 100%; height: 100%; }
+#s-playables .pl-phone .screen { box-shadow: 0 2px 0 rgba(255,255,255,.06) inset, 0 6px 14px -8px rgba(40,28,10,.5); }
+#s-playables .pl-v > svg { overflow: visible; }
+
+/* museum tags: logo, name, genre, Play */
+#s-playables .pl-tag { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; padding: 12px 12px 14px; }
+#s-playables .pl-logo { height: 58px; width: 100%; display: grid; place-items: center; margin-bottom: 2px; }
+#s-playables .pl-logo img { display: block; height: 58px; width: auto; max-width: 100%; object-fit: contain; }
+#s-playables .pl-logo img.pl-logo-app { border-radius: 22.5%; box-shadow: 0 2px 6px rgba(40,28,10,.3); }
+#s-playables .pl-tag b { font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1.15; }
+#s-playables .pl-genre { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; color: var(--ink); }
+#s-playables .pl-tag .meta { font-size: 10.5px; color: var(--ink-2); }
+#s-playables .pl-play { margin-top: 4px; padding: 9px 14px; font-size: 11px; }
+
+/* short laptop screens: title higher, sub beside it (placed in JS), compact cards */
+#s-playables.pl-short { --gy: 5vh; }
+#s-playables.pl-short .pl-sub { white-space: nowrap; }
+#s-playables.pl-short .pl-tag { padding: 10px 10px 11px; gap: 4px; }
+#s-playables.pl-short .pl-logo, #s-playables.pl-short .pl-logo img { height: 46px; }
+
+/* mobile: three phones across, small cards */
+#s-playables.pl-mob { --gy: 11vh; }
+#s-playables.pl-mob .pl-sub { top: calc(var(--gy) + 52px * .86 + 28px); }
+#s-playables.pl-mob .pl-panel { border-radius: 7px; }
+#s-playables.pl-mob .pl-br { height: 34px; width: 10px; }
+#s-playables.pl-mob .pl-tag { padding: 8px 5px 9px; gap: 3px; }
+#s-playables.pl-mob .pl-logo { height: 40px; }
+#s-playables.pl-mob .pl-logo img { height: 40px; }
+#s-playables.pl-mob .pl-tag b { font-size: 12px; }
+#s-playables.pl-mob .pl-genre { font-size: 10.5px; letter-spacing: .04em; }
+#s-playables.pl-mob .pl-tag .meta { font-size: 9px; }
+#s-playables.pl-mob .pl-play { padding: 7px 10px; font-size: 10px; }
+
+/* ---------- focus stages ---------- */
+#s-playables .pl-stages { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+#s-playables .pl-stage { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; }
+#s-playables .pl-stage .wall { height: 100%; }
+#s-playables .pl-ball { display: block; width: 100%; height: 100%; background: url(../../media/peak/balls.png) 0 0 / 500% 100% no-repeat; }
+#s-playables .pl-ballo .pl-sh { display: none; }
+
+#s-playables .pl-col { position: absolute; z-index: 20; display: grid; align-content: start; gap: 14px;
+  grid-template-columns: 1fr; grid-template-areas: "id" "say" "act" "spec"; }
+#s-playables .pl-id { grid-area: id; display: flex; align-items: center; gap: 14px; }
+#s-playables .pl-slogo { flex: none; display: grid; place-items: center; height: 58px; }
+#s-playables .pl-slogo img { display: block; height: 58px; width: auto; max-width: 150px; object-fit: contain; }
+#s-playables .pl-slogo img.pl-logo-app { border-radius: 22.5%; box-shadow: 0 2px 6px rgba(40,28,10,.3); }
+#s-playables .pl-idt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#s-playables .pl-idt b { font-weight: 800; font-size: 20px; letter-spacing: -.02em; line-height: 1.1; }
+#s-playables .pl-col .say { grid-area: say; position: relative; left: auto; top: auto; max-width: none; z-index: auto; font-size: clamp(20px, 2.1vw, 32px); }
+#s-playables .pl-act { grid-area: act; display: flex; gap: 10px; min-height: 0; }
+#s-playables .pl-act .pl-play { margin: 0; }
+#s-playables .pl-spec { grid-area: spec; color: var(--ink-2); font-size: 11px; }
+
+/* captions under each phone: Win / Lose chip, Sound button */
+#s-playables .pl-cap { position: absolute; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 10px; }
+#s-playables .pl-chip { padding: 8px 14px; font-size: 11px; }
+#s-playables .vol { padding: 9px 15px; font-size: 11px; color: var(--ink); }
+#s-playables .vol[hidden] { display: none; }
+
+#s-playables.pl-short .pl-slogo, #s-playables.pl-short .pl-slogo img { height: 46px; }
+#s-playables.pl-short .pl-col { gap: 10px; }
+
+#s-playables.pl-mob .pl-col { grid-template-columns: 1fr auto; grid-template-areas: "id act" "say say"; gap: 8px 10px; align-items: center; }
+#s-playables.pl-mob .pl-slogo, #s-playables.pl-mob .pl-slogo img { height: 34px; }
+#s-playables.pl-mob .pl-slogo img { max-width: 70px; }
+#s-playables.pl-mob .pl-id { gap: 10px; }
+#s-playables.pl-mob .pl-idt b { font-size: 16px; }
+#s-playables.pl-mob .pl-idt .pl-genre { font-size: 10.5px; }
+#s-playables.pl-mob .pl-spec { display: none; }
+#s-playables.pl-mob .pl-col .say { font-size: 16px; line-height: 1.14; }
+#s-playables.pl-mob .pl-chip { padding: 7px 12px; font-size: 10px; }
+#s-playables.pl-mob .vol { padding: 8px 13px; font-size: 10px; }
+
+/* Toon Blast: the two phones are the A and B arms of a difficulty test */
+#s-playables .pl-act { align-items: center; flex-wrap: wrap; }
+#s-playables .pl-ab { padding: 8px 12px; border-radius: 999px; background: var(--cube); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+#s-playables.pl-mob .pl-ab { padding: 6px 9px; font-size: 9.5px; }

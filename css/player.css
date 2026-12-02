@@ -1,0 +1,61 @@
+/* In-page game player. See js/player.js. */
+html.is-playing body { overflow:hidden; }
+
+.pl { position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+  background:rgba(22,19,15,.96); color:#F1ECE2; font-family:"Geist", ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior:contain; opacity:0; transition:opacity .3s cubic-bezier(.16,1,.3,1); }
+.pl.is-open { opacity:1; }
+
+.pl-col { --bar:56px; --gap:20px;
+  width:min(calc(100vw - 48px), calc((100vh - var(--bar) - var(--gap) - 48px) * var(--aw) / var(--ah)));
+  display:flex; flex-direction:column; gap:var(--gap);
+  transform:scale(.96); transition:transform .3s cubic-bezier(.16,1,.3,1); }
+@supports (height:100dvh) {
+  .pl-col { width:min(calc(100vw - 48px), calc((100dvh - var(--bar) - var(--gap) - 48px) * var(--aw) / var(--ah))); }
+}
+.pl.is-open .pl-col { transform:none; }
+
+.pl-bar { min-height:var(--bar); display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+.pl-title { margin:0; font-weight:560; font-size:clamp(20px, 2vw, 28px); line-height:1.1; letter-spacing:-.01em; }
+.pl-meta { margin:6px 0 0; font-family:"Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-weight:500; font-size:11px;
+  letter-spacing:.09em; text-transform:uppercase; color:rgba(241,236,226,.6); }
+.pl-actions { display:flex; gap:8px; flex:none; }
+.pl-btn { font-family:"Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-weight:500; font-size:12px; letter-spacing:.09em;
+  text-transform:uppercase; padding:10px 16px; border:0; border-radius:999px; cursor:pointer; background:transparent; color:#F1ECE2;
+  box-shadow:inset 0 0 0 1.5px currentColor; transition:transform .25s cubic-bezier(.16,1,.3,1); }
+.pl-btn:hover { transform:translateY(-2px); }
+.pl-close { background:#FFC21A; color:#16130F; box-shadow:none; }
+.pl-btn:focus-visible { outline:2px solid #FFC21A; outline-offset:3px; }
+.pl-btn[hidden], .pl-hint[hidden] { display:none; }
+
+.pl-frame { width:100%; aspect-ratio:var(--aw) / var(--ah); background:#16130F; border-radius:14px; padding:6px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7), 0 2px 0 rgba(255,255,255,.06) inset; }
+.pl-iframe { display:block; width:100%; height:100%; border:0; border-radius:9px; background:#000; }
+.pl-iframe:focus-visible { outline:2px solid #FFC21A; outline-offset:2px; }
+.pl-frame:fullscreen { padding:0; border-radius:0; width:100vw; height:100vh; aspect-ratio:auto; background:#000; }
+.pl-frame:fullscreen .pl-iframe { border-radius:0; }
+.pl-frame:-webkit-full-screen { padding:0; border-radius:0; width:100vw; height:100vh; aspect-ratio:auto; background:#000; }
+
+.pl-hint { display:none; margin:0; font-family:"Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-weight:500; font-size:11px;
+  letter-spacing:.09em; text-transform:uppercase; color:#FFC21A; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl, .pl-col { transition:none; transform:none; opacity:1; }
+}
+
+/* touch screens under 760px: fill the screen */
+@media (pointer:coarse) and (max-width:759px) {
+  .pl { align-items:stretch; }
+  .pl-col { --bar:48px; --gap:0px; width:100%; height:100vh; height:100dvh; transform:none;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .pl-bar { padding:8px 12px; align-items:center; }
+  .pl-title { font-size:17px; }
+  .pl-meta { display:none; }
+  .pl-btn { padding:8px 12px; font-size:11px; }
+  .pl-frame { flex:1; min-height:0; aspect-ratio:auto; border-radius:0; padding:0; box-shadow:none; background:#000; }
+  .pl-iframe { border-radius:0; }
+  .pl-hint { padding:8px 12px; }
+}
+@media (pointer:coarse) and (max-width:759px) and (orientation:portrait) {
+  .pl-hint:not([hidden]) { display:block; }
+}

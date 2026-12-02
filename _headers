@@ -1,0 +1,21 @@
+# Netlify / Cloudflare Pages. Unity WebGL builds are served pre-compressed.
+/play/*.br
+  Content-Encoding: br
+/play/*.data.br
+  Content-Type: application/octet-stream
+/play/*.wasm.br
+  Content-Type: application/wasm
+/play/*.js.br
+  Content-Type: text/javascript
+/play/*.gz
+  Content-Encoding: gzip
+/play/*.data.gz
+  Content-Type: application/octet-stream
+/play/*.wasm.gz
+  Content-Type: application/wasm
+/play/*.js.gz
+  Content-Type: text/javascript
+/play/*.wasm
+  Content-Type: application/wasm
+/play/*.unityweb
+  Content-Type: application/octet-stream

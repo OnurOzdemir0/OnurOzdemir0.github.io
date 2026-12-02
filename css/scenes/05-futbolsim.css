@@ -1,0 +1,87 @@
+/* 05 futbolsim: a top-down paper pitch. Green family, white lines, ink branches. */
+#s-futbolsim { --g:#3E9B4F; --g2:#45A557; }
+#s-futbolsim .pitch { position:absolute; inset:0; background:url(../../media/tex/grass-card.webp) 0 0 / 256px 256px, repeating-linear-gradient(90deg, var(--g) 0 7vw, var(--g2) 7vw 14vw); /* grass-card: mown-card blade dashes */ }
+#s-futbolsim .pitch::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(255,255,255,.08), transparent 30%, rgba(0,0,0,.1)); pointer-events:none; }
+#s-futbolsim .lines { position:absolute; inset:0; width:100%; height:100%; }
+#s-futbolsim .lines path, #s-futbolsim .lines circle { fill:none; stroke:rgba(255,255,255,.55); stroke-width:3; stroke-linecap:round; }
+#s-futbolsim .lines-m { display:none; }
+
+/* copy */
+#s-futbolsim .title { position:absolute; left:var(--gx); top:var(--gy); z-index:20; visibility:hidden; }
+#s-futbolsim .title .display { font-size:clamp(56px, 10vw, 150px); color:var(--ink); }
+#s-futbolsim .title .meta { margin:14px 0 0; color:var(--ink); }
+#s-futbolsim .say { visibility:hidden; color:var(--ink); }
+#s-futbolsim .col { position:absolute; left:var(--gx); top:var(--gy); z-index:20; visibility:hidden; }
+#s-futbolsim .col .say { position:relative; left:auto; top:auto; }
+#s-futbolsim .links { margin:22px 0 0; display:flex; gap:10px; flex-wrap:wrap; visibility:hidden; }
+
+/* the tree */
+#s-futbolsim .tree { position:absolute; left:46vw; right:5vw; top:14vh; bottom:10vh; z-index:6; }
+#s-futbolsim .trees { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+#s-futbolsim .tree path { fill:none; stroke:var(--ink); stroke-linecap:round; stroke-linejoin:round; }
+#s-futbolsim .nd { position:absolute; left:var(--x); top:var(--y); width:0; height:0; display:flex; align-items:center; justify-content:center; z-index:2; }
+#s-futbolsim .nd.l { justify-content:flex-end; }
+#s-futbolsim .nd.r { justify-content:flex-start; }
+#s-futbolsim .nd.n2 .tag { margin-left:6px; }
+#s-futbolsim .nd.n6 .tag { margin-left:4px; }
+#s-futbolsim .nd .tag { flex:none; white-space:nowrap; padding:7px 10px; font-size:11px; line-height:1.25; text-align:center; }
+#s-futbolsim .nd.n1 .tag, #s-futbolsim .nd.n3 .tag, #s-futbolsim .nd.n5 .tag { rotate:-1.6deg; }
+#s-futbolsim .nd.n2 .tag, #s-futbolsim .nd.n4 .tag, #s-futbolsim .nd.n6 .tag { rotate:1.4deg; }
+#s-futbolsim .player { position:absolute; left:50%; top:90%; width:60px; height:60px; margin:-30px 0 0 -30px; z-index:3; }
+#s-futbolsim .player svg { width:100%; height:100%; }
+#s-futbolsim .player::after { content:""; position:absolute; left:6px; right:6px; bottom:-4px; height:12px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.35), transparent); z-index:-1; }
+#s-futbolsim .ball { position:absolute; left:58%; top:93%; width:24px; height:24px; margin:-12px 0 0 -12px; z-index:3; }
+#s-futbolsim .ball svg { width:100%; height:100%; filter:drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+#s-futbolsim .twin { position:absolute; left:64%; top:93%; margin:-12px 0 0 -12px; z-index:3; --s:24px; rotate:8deg; filter:drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+
+/* clip screen on the touchline */
+#s-futbolsim .clip { --cw:min(58vw, 128vh); right:4vw; top:calc(50vh - var(--cw) * .29); width:var(--cw); z-index:7; }
+#s-futbolsim .clip video { width:100%; aspect-ratio:16 / 9; height:auto; object-fit:cover; display:block; }
+
+/* the penalty game */
+#s-futbolsim .game { position:absolute; left:calc(46vw + 30px); right:5vw; top:16vh; height:56vh; z-index:9; border-radius:16px;
+  box-shadow:0 26px 50px -26px rgba(10,40,16,.7), 0 0 0 5px rgba(255,255,255,.85); }
+#s-futbolsim .hint { position:absolute; left:0; top:calc(100% + 18px); margin:0; padding:6px 11px; border-radius:6px; background:rgba(251,248,242,.94); color:var(--ink); font-size:12px; font-weight:700; letter-spacing:.04em; visibility:hidden; }
+#s-futbolsim .pn { position:absolute; inset:0; border-radius:16px; overflow:hidden; isolation:isolate; touch-action:none;
+  background:repeating-linear-gradient(90deg, #2E8040 0 5vw, #33894A 5vw 10vw); }
+#s-futbolsim .pn-goal { position:absolute; left:8%; right:8%; top:30%; height:37%; box-sizing:border-box; border:4px solid #fff; border-bottom:0; border-radius:4px 4px 0 0; cursor:pointer; touch-action:none;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.34) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.34) 0 1px,transparent 1px 9px),rgba(6,32,16,.4);
+  box-shadow:inset 0 12px 14px -8px rgba(0,0,0,.4); }
+#s-futbolsim .pn-goal::after { content:""; position:absolute; left:-12%; right:-12%; bottom:-2px; height:3px; border-radius:2px; background:rgba(255,255,255,.85); }
+#s-futbolsim .pn-goal.hit { animation:fsNet .5s var(--ease-out); }
+@keyframes fsNet { 40% { transform:scale(1.04,1.02); background-color:rgba(255,255,255,.2); } }
+#s-futbolsim .pn-spot { position:absolute; z-index:1; width:16px; height:6px; margin:-3px 0 0 -8px; border-radius:50%; background:rgba(255,255,255,.8); pointer-events:none; }
+#s-futbolsim .pn-keeper { position:absolute; left:0; top:0; z-index:2; pointer-events:none; will-change:transform; filter:drop-shadow(0 5px 4px rgba(0,0,0,.3)); }
+#s-futbolsim .pn-keeper svg { display:block; width:100%; height:100%; max-width:none; }
+#s-futbolsim .pn-keeper .a-up { display:none; }
+#s-futbolsim .pn-keeper.up .a-up { display:inline; }
+#s-futbolsim .pn-keeper.up .a-rest { display:none; }
+#s-futbolsim .pn-ball { position:absolute; left:0; top:0; z-index:3; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; will-change:transform; filter:drop-shadow(0 6px 4px rgba(0,0,0,.35)); transition:opacity .25s; }
+#s-futbolsim .pn-ball:active { cursor:grabbing; }
+#s-futbolsim .pn-ball svg { display:block; width:100%; height:100%; pointer-events:none; max-width:none; }
+#s-futbolsim .pn-pop { position:absolute; z-index:4; left:50%; top:50%; margin:0; transform:translate(-50%,-50%); opacity:0; pointer-events:none; white-space:nowrap; text-align:center;
+  font-family:var(--cond); font-weight:800; font-size:clamp(28px,3vw,40px); letter-spacing:.04em; line-height:1; text-transform:uppercase; text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.45); }
+#s-futbolsim .pn-pop small { display:block; margin-top:3px; font-size:15px; font-weight:700; letter-spacing:.06em; color:#fff; }
+#s-futbolsim .pn-pop.g { color:#7dff8a; }
+#s-futbolsim .pn-pop.s { color:#ff8a7c; }
+#s-futbolsim .pn-pop.show { opacity:1; animation:fsPop .5s var(--ease-out); }
+@keyframes fsPop { from { opacity:0; transform:translate(-50%,-50%) scale(.6); } }
+@media (prefers-reduced-motion:reduce) { #s-futbolsim .pn-ball { transition:none; } #s-futbolsim .pn-goal.hit, #s-futbolsim .pn-pop.show { animation:none; } }
+#s-futbolsim .pn-hud { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px; pointer-events:none; }
+#s-futbolsim .pn-tally, #s-futbolsim .pn-dots { margin:0; padding:5px 10px; border-radius:8px; background:rgba(8,20,12,.6); color:#fff; font-family:var(--cond); font-size:17px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#s-futbolsim .pn-dots { display:flex; gap:6px; align-items:center; padding:9px 10px; }
+#s-futbolsim .pn-dots i { display:block; box-sizing:border-box; width:10px; height:10px; border-radius:50%; border:2px solid rgba(255,255,255,.7); }
+#s-futbolsim .pn-dots i.g { background:#3ddc6b; border-color:#3ddc6b; }
+#s-futbolsim .pn-dots i.s { background:#ff5a4d; border-color:#ff5a4d; }
+
+@media (max-width: 760px) {
+  #s-futbolsim .lines-d { display:none; }
+  #s-futbolsim .lines-m { display:block; }
+  #s-futbolsim .title .display { font-size:clamp(52px, 17vw, 84px); }
+  #s-futbolsim .tree { left:5vw; right:5vw; top:36vh; bottom:8vh; }
+  #s-futbolsim .clip { --cw:94vw; left:3vw; right:auto; top:38vh; }
+  #s-futbolsim .game { left:5vw; right:5vw; top:36vh; height:46vh; }
+  #s-futbolsim .hint { top:calc(100% + 16px); }
+  #s-futbolsim .nd.n6 .tag { margin-left:-22px; }
+  
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>FutbolSim</title>
+<style>
+@font-face { font-family:"Geist Mono"; src:url(../../fonts/geist-mono-latin-wght-normal.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+html, body { margin:0; padding:0; width:100%; height:100%; background:#000; overflow:hidden; }
+body { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:#F1ECE2;
+  font-family:"Geist Mono", ui-monospace, Menlo, Consolas, monospace; -webkit-user-select:none; user-select:none; }
+#box { position:relative; width:min(100vw, calc(100vh * 960 / 600)); height:min(100vh, calc(100vw * 600 / 960)); background:#000; }
+@supports (height:100dvh) { #box { width:min(100vw, calc(100dvh * 960 / 600)); height:min(100dvh, calc(100vw * 600 / 960)); } }
+#unity-canvas { display:block; width:100%; height:100%; background:#000; outline:none; }
+#load { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#000; transition:opacity .3s; }
+#load.done { opacity:0; pointer-events:none; }
+#label { font-size:12px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; }
+#track { width:min(60%, 260px); height:3px; background:rgba(241,236,226,.16); border-radius:2px; overflow:hidden; }
+#fill { width:0; height:100%; background:#FFC21A; transition:width .15s linear; }
+#err { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:#000; }
+#err.on { display:flex; }
+#err p { margin:0; max-width:46ch; font-size:12px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; line-height:1.6; }
+#err small { display:block; margin-top:8px; opacity:.55; text-transform:none; letter-spacing:.02em; word-break:break-word; }
+#err a { color:#16130F; background:#FFC21A; padding:10px 16px; border-radius:999px; font-size:12px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; }
+#err a:focus-visible { outline:2px solid #F1ECE2; outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { #load, #fill { transition:none; } }
+</style>
+</head>
+<body>
+<div id="box">
+  <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+  <div id="load" role="status" aria-live="polite">
+    <div id="label">Loading 0%</div>
+    <div id="track"><div id="fill"></div></div>
+  </div>
+  <div id="err" role="alert">
+    <p>The build did not start.<small id="errmsg"></small></p>
+    <a href="https://github.com/OnurOzdemir0/FootballSim" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+</div>
+<script>
+(function () {
+  if (window.parent !== window) {
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { try { window.parent.postMessage({ player: 'close' }, location.origin); } catch (x) { /* no parent */ } }
+    }, true);
+  }
+  var canvas = document.getElementById('unity-canvas');
+  var load = document.getElementById('load'), fill = document.getElementById('fill'), label = document.getElementById('label');
+  var err = document.getElementById('err'), errmsg = document.getElementById('errmsg');
+
+  function fail(msg) {
+    load.classList.add('done');
+    errmsg.textContent = String(msg || '');
+    err.classList.add('on');
+  }
+  function banner(msg, type) { if (type === 'error') fail(msg); }
+
+  var buildUrl = 'Build';
+  var config = {
+    arguments: [],
+    dataUrl: buildUrl + '/WebGL.data.unityweb',
+    frameworkUrl: buildUrl + '/WebGL.framework.js.unityweb',
+    codeUrl: buildUrl + '/WebGL.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: 'Senior Project',
+    productName: 'FutbolSim',
+    productVersion: '0.1.0',
+    showBanner: banner
+  };
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) { config.devicePixelRatio = 1; }
+
+  var s = document.createElement('script');
+  s.src = buildUrl + '/WebGL.loader.js';
+  s.onerror = function () { fail('Loader script not found.'); };
+  s.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      var n = Math.round(100 * p);
+      fill.style.width = n + '%';
+      label.textContent = 'Loading ' + n + '%';
+    }).then(function () {
+      load.classList.add('done');
+      canvas.focus();
+    }).catch(fail);
+  };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
